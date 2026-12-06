@@ -58,6 +58,8 @@ export const getAccessPoints = async (filters: AccessPointFilters) => {
       id: item.id,
       nombre: item.nombre,
       mac: item.mac,
+      esta_sincronizado: item.esta_sincronizado,
+      version: item.version,
       creado_el: item.creado_el ? dateVzla.format(item.creado_el) : null,
       actualizado_el: item.actualizado_el
         ? dateVzla.format(item.actualizado_el)

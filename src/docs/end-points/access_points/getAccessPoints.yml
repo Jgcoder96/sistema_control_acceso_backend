@@ -73,6 +73,12 @@
                           mac:
                             type: string
                             example: '50:78:7D:16:3C:1E'
+                          esta_sincronizado:
+                            type: boolean
+                            example: true
+                          version:
+                            type: integer
+                            example: 1
                           creado_el:
                             type: string
                             format: date-time
