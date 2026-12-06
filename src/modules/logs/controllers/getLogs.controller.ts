@@ -11,6 +11,7 @@ export const getAccessLogs = async (
   try {
     const filters: AccessLogsFilters = {
       cedula: req.query.cedula as string,
+      fecha: req.query.fecha as string,
       puntoDeAccesoId: req.query.puntoDeAccesoId as string,
       tarjeta: req.query.tarjeta as string,
       ubicacionId: req.query.ubicacionId as string,
@@ -20,8 +21,6 @@ export const getAccessLogs = async (
     };
 
     const { data, metadata } = await getAccessLogsService(filters);
-
-    console.log('dqwdqw');
 
     res.status(201).json({
       success: true,

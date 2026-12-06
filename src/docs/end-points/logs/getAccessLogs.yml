@@ -33,6 +33,13 @@
         description: Filtra por coincidencia parcial en la Tarjeta de Acceso.
         example: '0010725571'
       - in: query
+        name: fecha
+        schema:
+          type: string
+          format: date
+        description: Filtra los logs de acceso por un día específico (formato YYYY-MM-DD).
+        example: '2024-05-15'
+      - in: query
         name: page
         schema:
           type: integer
@@ -185,6 +192,22 @@
                       message: "El parametro 'ubicacionId' no es un UUID válido."
                     - field: 'puntoDeAccesoId'
                       message: "El parametro 'puntoDeAccesoId' no es un UUID válido."
+              formato_fecha_invalido:
+                summary: Formato de fecha inválido
+                value:
+                  success: false
+                  message: 'Error de validación en los datos enviados.'
+                  issues:
+                    - field: 'fecha'
+                      message: "El parámetro 'fecha' debe tener el formato YYYY-MM-DD (ej: 2024-05-15)."
+              fecha_calendario_invalida:
+                summary: Fecha inexistente en calendario
+                value:
+                  success: false
+                  message: 'Error de validación en los datos enviados.'
+                  issues:
+                    - field: 'fecha'
+                      message: "El parámetro 'fecha' no corresponde a una fecha válida del calendario."
               the_page_is_not_a_number:
                 summary: 1. La página no es un número
                 value:

@@ -4,7 +4,7 @@ import type { AccessLogsFilters } from '../types/index.js';
 import { getFileUrl } from '../../users/helpers/index.js';
 
 export const getAccessLogs = async (filters: AccessLogsFilters) => {
-  const { cedula, puntoDeAccesoId, tarjeta, ubicacionId, limit, page } =
+  const { cedula, fecha, puntoDeAccesoId, tarjeta, ubicacionId, limit, page } =
     filters;
 
   const andConditions: Prisma.logs_accesoWhereInput[] = [];
@@ -36,6 +36,18 @@ export const getAccessLogs = async (filters: AccessLogsFilters) => {
         { codigo_tarjeta: { contains: tarjeta, mode: 'insensitive' } },
         { codigo_tarjeta: { contains: tarjetaSinCeros, mode: 'insensitive' } },
       ],
+    });
+  }
+
+  if (fecha) {
+    const startOfDay = new Date(`${fecha}T00:00:00.000-04:00`);
+    const endOfDay = new Date(`${fecha}T23:59:59.999-04:00`);
+
+    andConditions.push({
+      fecha: {
+        gte: startOfDay,
+        lte: endOfDay,
+      },
     });
   }
 
